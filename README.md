@@ -60,7 +60,6 @@ Steam Workshop не пускает `.dll` и `.exe`. Без `tearVRdown-Runtime.
 - Кооп-синхронизация игроков, рук, инструментов и эффектов
 - Mod SDK v4 для мододелов (`vr_sdk.lua`, доки в папке мода: `MOD_API_RU.md` / `MOD_API.md`)
   
-EN:
-    Note: early release (v0.9.0), bugs may happen. Report them in the comments or Issues.
-RU:
-    Примечание: ранняя версия (v0.9.0), могут встречаться баги. Пишите о них в комментариях или в Issues.
+EN: Note: early release (v0.9.0), bugs may happen. Report them in the comments or Issues.
+
+RU: Примечание: ранняя версия (v0.9.0), могут встречаться баги. Пишите о них в комментариях или в Issues.
