@@ -2,145 +2,84 @@
 
 ![tearVRdown-multiplayer](preview_mp.jpg)
 
-A `#version 2` **VR & Co-op** gameplay mod for **Teardown** powered by **SteamVR / OpenXR**. Play solo or in multiplayer with physical VR hands, wall climbing, gravity gloves, physical melee, active-ragdoll body physics, interactive vehicle & crane cockpits, a bilingual 3D in-headset menu (**EN / RU**), an in-VR weapon calibrator, and a full **Mod SDK (API v6)** for third-party Teardown mods.
+A **VR & Multiplayer Co-op** mod for **Teardown** powered by **SteamVR / OpenXR**. Play solo or with friends using physical VR hands, wall climbing, gravity gloves, physical melee, active-ragdoll body physics, interactive vehicle & crane cockpits, an in-headset 3D settings menu (**EN / RU**), and a **Mod SDK (API v6)** for third-party Teardown mods.
 
-> **Requirement:** Requires the native OpenXR/D3D12 runtime bridge (**tearVRdown-Runtime**, Protocol v1) to connect Teardown to your VR headset.
-
----
-
-## Features
-
-### VR Rendering & Stereo
-- **Multiple Stereo Modes**:
-  - **Mono (0%)** *(default)* — maximum clarity and FPS with zero stereo jitter.
-  - **Depth Stereo (75% / 100%)** — smooth Z-buffer 3D stereo.
-  - **Alternate-Eye (65% / 100%)** — true geometric 3D stereo (recommended at 90+ FPS).
-- **Adjustable FOV & Resolution**: FOV presets (`60°–150°`, default `98°`) and render scale presets (`100% / 85% / 75% / 65%`).
-- **Crash-Safe Settings Recovery**: Automatically backs up Teardown graphics/input options on VR start and restores them on exit or after a crash.
-
-### Physical Hands, Climbing, Grabbing & Melee
-- **Two-Handed Grabbing & Throwing**: 1:1 wrist-locked carry for light/medium props (up to `120 kg`), force-limited lifting/dragging for heavy objects (up to `~3500 kg` solo / `~7000 kg` two-handed), and natural wrist-flick throwing.
-- **Gravity Gloves**: Half-Life: Alyx-style remote telekinesis tether and flick/pull for props up to `10 m` away (`2500 kg` cap).
-- **Physical Two-Handed Wall Climbing**: Grab static and heavy dynamic voxel surfaces, catch falls with 1-hand/2-hand wall-slide braking, fling/mantle onto ledges, and auto-release if voxels under your grip are destroyed.
-- **Physical Melee & Tactile World Interaction**:
-  - Swing the sledgehammer, 16 calibrated blunt tools/weapons, held props, or bare fists to smash voxels and knock objects around.
-  - Tactile surface haptics, soft anti-clip palm stop, bare-hand pushing of doors/gates/drawers/levers, and direct touch/grip world interaction.
-- **Active-Ragdoll Body & Full VR Ragdoll**: Analytical 2-bone IK arms, active-ragdoll pelvis & 2-link leg solver with voxel collision, plus toggleable **Full VR Ragdoll** mode.
-
-### VR-Native Tools & Weapons
-- **Zero-Lag 2-Layer Tool Alignment**: Locks both vanilla and Workshop tools tightly to your VR hand on every rendered frame.
-- **Hand-Aimed Tools & Firearms**:
-  - Firearms (`gun`, `shotgun`, `rifle`, `rocket`) with 3D barrel laser sights, procedural recoil, two-handed foregrip support, and diegetic on-weapon ammo counters.
-  - Hand-aimed `spraycan`, `blowtorch`, `extinguisher`, `leafblower`, armed & throwable `pipebomb`, plus VR construction/explosive tools (`plank`, `wire`, `bomb` with remote detonation, `booster`, `explosive`).
-- **Bare-Hands Mode**: Holster active tools at any time to climb, grab, push, and punch freely.
-- **In-VR Tool & Weapon Calibrator (`F9`)**: Visually align `gripPos/gripRot`, `muzzlePos/muzzleRot`, `foregrip`, and `meleeTip` directly inside VR, save calibrations across sessions, and export ready-to-paste `vrSdk.registerTool()` Lua code.
-
-### Interactive VR Vehicles, Cranes & Armed Vehicles
-- **3D Voxel Cockpit Controls** (`vox/`):
-  - Physical **3D steering wheel** (switchable between physical hand steering and stick driving).
-  - Grabbable **gear shifter**, **handbrake**, **cabin exit handle**, **machinery lift/swing joystick**, **crane hook button**, and **pull-cord** for armed vehicles.
-- **Vehicle Comfort & Visibility**:
-  - **Horizon Lock** keeps your view level during rolls and flips.
-  - **Clear Vehicle Glass** locally hides cabin glass in VR without modifying vehicles for flat-screen/MP teammates.
-  - Extended window leaning and full co-op cockpit animation replication.
-
-### Multiplayer Co-op
-- **Synced VR Avatars**: Quantized pose replication with adaptive interpolation for head, hands, arms, body posture, and vehicle cockpit controls.
-- **Replicated Tool FX**: Teammates see and hear your spraycan mist, blowtorch flame/sparks, extinguisher foam, leafblower stream, armed pipebomb sparks, firearm laser sights, and gravity-glove tether beams.
-- **Co-op Utilities**: 4-second **3D World Ping** for teammates, multi-player grab conflict protection, and a host-only **Friendly Fire** toggle.
-
-### 3D In-Headset Menu, Diegetic HUD & Comfort Suite
-- **3D VR Settings Menu** (**EN / RU**): 4-tab in-world laser-pointer menu (Display/HUD, Comfort/Turn, Controls/Pose, System/Co-op/Mods), a **Comfort Setup Wizard**, and a dedicated `MODS (N)` page for third-party VR mods.
-- **Diegetic HUDs**:
-  - **Wrist Watch HUD**: Health, active tool, and mission timer on your off-hand wrist.
-  - **Spatial HUD**: Peripheral damage, fire, and alarm indicators.
-  - **Weapon Ammo Counter**: Live ammo readout mounted on weapons.
-- **Comfort Options**: Smooth Walk or Arc Teleport, Snap Turn (`15°–90°`) or Smooth Turn (`70–180°/s`), configurable Comfort Vignette (movement, turning, vehicle crashes), Left-Handed mode, Seated/Standing mode, and Soft/Hard Ragdoll camera.
+> **Requirement:** Requires **tearVRdown-Runtime** (the native SteamVR/OpenXR runtime) to play in VR.
 
 ---
 
 ## Installation
 
-1. Install and set up **tearVRdown-Runtime** (the native OpenXR/D3D12 bridge DLL).
-2. Place this mod folder inside your Teardown mods directory:
-   ```text
-   Documents/Teardown/mods/tearVRdown-multiplayer/
-   ```
-3. Launch Teardown with **tearVRdown-Runtime** active, enable **tearVRdown-multiplayer** in the Mod Manager, and load any campaign, sandbox, or multiplayer level.
+1. Subscribe to **tearVRdown-multiplayer** on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857265374).
+2. Download and run **tearVRdown-Runtime** with SteamVR / OpenXR.
+3. Launch **Teardown**, enable **tearVRdown-multiplayer** in the Mod Manager, and start any campaign, sandbox, or multiplayer map.
 
 ---
 
-## Controls
+## Features
 
-*(Right-handed layout shown; Left-Handed mode in the VR Menu swaps dominant/off-hand controls and sticks.)*
+### Physical Hands, Grabbing, Climbing & Melee
+- **Two-Handed Grabbing & Throwing**: Pick up light and medium objects naturally with one hand, lift or drag heavy objects with two hands, and throw props with a wrist flick.
+- **Gravity Gloves**: Point at distant objects (up to 10 m) and pull them straight into your hand.
+- **Two-Handed Wall Climbing**: Climb walls and heavy objects with both hands, catch falls with wall-slide braking, and fling yourself onto ledges.
+- **Physical Melee & World Interaction**: Smash voxels and knock objects around by swinging the sledgehammer, tools, held props, or bare fists. Push open doors, gates, drawers, and levers directly with your hands.
+- **Active-Ragdoll Body & Full Ragdoll Mode**: Physical body and leg simulation with voxel collisions, plus a toggleable **Full VR Ragdoll** mode.
 
-### VR Controllers
+### VR Tools & Weapons
+- **Hand-Aimed Firearms & Tools**: Aim and fire guns, shotgun, rifle, rocket launcher, spraycan, blowtorch, extinguisher, leafblower, pipebomb, plank, wire, bomb, booster, and explosive directly from your VR hands — with laser sights, recoil, two-handed foregrip support, and on-weapon ammo counters.
+- **Bare-Hands Mode**: Holster your active tool anytime to climb, grab, push, and punch freely.
+- **Workshop Tool Support**: Works with both vanilla and Workshop tools.
+
+### Interactive Vehicles, Cranes & Armed Vehicles
+- **3D Voxel Cockpit Controls**: Grab and turn the 3D steering wheel (or switch to stick driving), pull the gear shifter, handbrake, cabin exit handle, machinery joystick, crane hook button, and weapon pull-cord.
+- **Driving Comfort & Visibility**:
+  - **Horizon Lock** keeps your view level during rolls and flips.
+  - **Clear Vehicle Glass** hides cabin glass locally in VR for better visibility without affecting teammates.
+  - Lean out of windows while driving.
+
+### Multiplayer Co-op
+- **Synced VR Avatars**: Teammates see your head, hands, arms, body posture, and cockpit actions in real time.
+- **Synced Tool Effects**: Spraycan mist, blowtorch flame/sparks, extinguisher foam, leafblower stream, armed pipebomb sparks, laser sights, and gravity-glove beams are visible to everyone.
+- **Co-op Tools**: Place 3D world pings for teammates and toggle **Friendly Fire** (host only).
+
+### 3D In-Headset Menu, Diegetic HUD & Comfort
+- **3D VR Settings Menu (EN / RU)**: Everything is configured right inside VR — FOV, render scale, stereo mode (**Mono** / **Depth Stereo** / **Alternate-Eye**), turn mode, comfort vignette, locomotion, left-handed mode, seated/standing mode, comfort setup wizard, and third-party mod options.
+- **Diegetic HUDs**:
+  - **Wrist Watch**: Health, active tool, and timer on your off-hand wrist.
+  - **Spatial HUD**: Peripheral damage, fire, and alarm indicators.
+  - **Weapon Ammo Counter**: Live ammo display mounted directly on weapons.
+- **Comfort Options**: Smooth walking or arc teleport, snap or smooth turning, adjustable comfort vignette (for movement, turns, and crashes), left-handed mode, and seated/standing mode.
+
+---
+
+## VR Controls
+
+*(Right-handed layout; Left-Handed mode in the VR menu swaps hands and sticks.)*
+
 | Input | Action |
 | --- | --- |
-| **Left Stick** | Move (Walk or Arc Teleport) / Click: Sprint |
-| **Right Stick** | Snap or Smooth Turn / Click: Toggle Full Ragdoll (on foot) or Recenter View (in vehicle) |
-| **Right Trigger** | Use / Fire Tool (or Drive Gas in vehicle) |
-| **Left Trigger** | Interact (`E`) / Use Screens |
-| **Left / Right Grip** | Grab Props, Gravity Gloves (aim + Grip), Climb Walls, Grab Cockpit Wheel & Levers |
+| **Left Stick** | Move (Walk / Arc Teleport) · Click: Sprint |
+| **Right Stick** | Snap / Smooth Turn · Click: Toggle Full Ragdoll (on foot) or Recenter View (in vehicle) |
+| **Right Trigger** | Use / Fire Tool (or Accelerate in vehicle) |
+| **Left Trigger** | Interact / Use Screens |
+| **Left / Right Grip** | Grab Props, Gravity Gloves (aim + Grip), Climb Walls, Grab Steering Wheel & Cockpit Levers |
 | **A (Right Primary)** | Jump |
-| **B (Right Secondary)** | Tap: Crouch / Hold: Toggle Map / Detonate Bomb & Booster |
+| **B (Right Secondary)** | Tap: Crouch · Hold: Map · Detonate Bomb / Booster |
 | **X / Y (Left Primary / Secondary)** | Tap: Previous / Next Tool |
 | **Hold Y** or **X + Y** | Toggle Bare-Hands Mode |
-| **Left Menu Button** | Tap: Pause Menu / Hold: Toggle 3D VR Settings Menu |
-| **Hold X** | Alternate Toggle for 3D VR Settings Menu (useful when SteamVR captures Left Menu) |
-
-### Desktop Hotkeys
-| Key | Action |
-| --- | --- |
-| `F2` | Toggle 3D VR Settings Menu |
-| `F3` | Cycle VR FOV preset (`60°–150°`) |
-| `F4` | Cycle Render Scale (`100% / 85% / 75% / 65%`) |
-| `F5` | Cycle Stereo Mode (`Mono` / `Depth Stereo` / `Alternate-Eye`) |
-| `F6` | Toggle Comfort Vignette |
-| `F7` | Toggle Smooth Turn / Snap Turn |
-| `F9` | Toggle In-VR Tool & Weapon Calibrator |
+| **Left Menu Button** | Tap: Pause Menu · Hold: Open / Close 3D VR Settings Menu |
+| **Hold X** | Alternate Toggle for 3D VR Settings Menu (if SteamVR captures Left Menu) |
 
 ---
 
-## Third-Party Mod SDK (API v6)
+## Mod SDK (API v6)
 
-**tearVRdown-multiplayer** includes a drop-in Lua SDK ([vr_sdk.lua](vr_sdk.lua)) so third-party Teardown mods (custom weapons, bows, mechs, horror maps, giant vs tiny co-op, custom vehicles, 3D UIs, Zero-G, physguns, multi-crew cockpits) can integrate natively with VR while staying safe for flat-screen players.
+Third-party Teardown mods (custom weapons, bows, mechs, horror maps, custom vehicles, 3D menus, asymmetric co-op modes) can integrate with **tearVRdown-multiplayer** using [vr_sdk.lua](vr_sdk.lua) while staying completely safe for flat-screen players.
 
 - **Documentation**: [MOD_API.md](MOD_API.md) (English) · [MOD_API_RU.md](MOD_API_RU.md) (Русский)
-- **Starter Examples** (`examples/`):
+- **Examples** (`examples/`):
   - [01_vr_bow.lua](examples/01_vr_bow.lua) — Two-handed VR bow & arrows
   - [02_vr_holsters_and_gestures.lua](examples/02_vr_holsters_and_gestures.lua) — Body holsters & gesture triggers
-  - [03_vr_3d_menu.lua](examples/03_vr_3d_menu.lua) — Interactive 3D UI panels, buttons, sliders & radial menus
-  - [04_coop_giant_vs_tiny.lua](examples/04_coop_giant_vs_tiny.lua) — Asymmetric giant vs tiny co-op scaling
+  - [03_vr_3d_menu.lua](examples/03_vr_3d_menu.lua) — 3D UI panels, buttons, sliders & radial menus
+  - [04_coop_giant_vs_tiny.lua](examples/04_coop_giant_vs_tiny.lua) — Giant vs tiny co-op scaling
   - [05_custom_melee_and_cockpit.lua](examples/05_custom_melee_and_cockpit.lua) — Custom melee weapons & tagged vehicle controls
-
----
-
-## Project Structure
-
-```text
-├── info.txt              # Teardown mod manifest (v2, Gameplay)
-├── main.lua              # Core client/render loops, input dispatch & VR lifecycle
-├── vr_sdk.lua            # Drop-in Mod SDK (API v6) for third-party mods
-├── MOD_API.md            # Mod SDK documentation (English)
-├── MOD_API_RU.md         # Mod SDK documentation (Russian)
-├── examples/             # 5 ready-to-copy #version 2 VR mod templates
-├── vox/                  # Custom voxel models for 3D vehicle & crane cockpits
-└── vr/
-    ├── config.lua        # Constants, tool mappings, stereo/FOV/comfort presets
-    ├── math.lua          # Vector/quaternion math & pose quantization
-    ├── server.lua        # Authoritative co-op sync, locomotion, grab & physics
-    ├── hands.lua         # 1st-person IK arms, local hands & remote VR avatars
-    ├── climb_grab.lua    # Physical grabbing, throwing, gravity gloves & climbing
-    ├── tools.lua         # 2-layer tool attachment & native weapon alignment
-    ├── melee_weapons.lua # Physical melee, firearms, pipebomb & leafblower
-    ├── hand_tools.lua    # Hand-aimed plank, wire, bomb, booster & explosive
-    ├── world_interact.lua# Tactile haptics, anti-clip palm stop & door/prop pushing
-    ├── vehicle.lua       # 3D cockpit wheel/levers, cranes, horizon lock & clear glass
-    ├── ragdoll.lua       # Active-ragdoll body/legs solver & full VR ragdoll
-    ├── ui_comfort.lua    # 3D VR menu (EN/RU), wrist/spatial/ammo HUDs & teleport
-    ├── coop_gfx.lua      # Co-op VFX/SFX replication & 3D world pings
-    ├── calibrator.lua    # In-VR tool/weapon calibrator & SDK exporter (F9)
-    ├── mod_api.lua       # Public Mod API bridge (Registry & overrides)
-    └── mod_api_ext.lua   # API v6 extensions (sockets, controls, skeleton, net draw)
-```
