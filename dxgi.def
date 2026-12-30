@@ -1,0 +1,22 @@
+LIBRARY dxgi
+EXPORTS
+    ApplyCompatResolutionQuirking   = TDVR_ApplyCompatResolutionQuirking
+    CompatString                    = TDVR_CompatString
+    CompatValue                     = TDVR_CompatValue
+    CreateDXGIFactory               = TDVR_CreateDXGIFactory
+    CreateDXGIFactory1              = TDVR_CreateDXGIFactory1
+    CreateDXGIFactory2              = TDVR_CreateDXGIFactory2
+    DXGID3D10CreateDevice           = TDVR_DXGID3D10CreateDevice
+    DXGID3D10CreateLayeredDevice    = TDVR_DXGID3D10CreateLayeredDevice
+    DXGID3D10GetLayeredDeviceSize   = TDVR_DXGID3D10GetLayeredDeviceSize
+    DXGID3D10RegisterLayers         = TDVR_DXGID3D10RegisterLayers
+    DXGIDeclareAdapterRemovalSupport = TDVR_DXGIDeclareAdapterRemovalSupport
+    DXGIDisableVBlankVirtualization = TDVR_DXGIDisableVBlankVirtualization
+    DXGIDumpJournal                 = TDVR_DXGIDumpJournal
+    DXGIGetDebugInterface1          = TDVR_DXGIGetDebugInterface1
+    DXGIReportAdapterConfiguration  = TDVR_DXGIReportAdapterConfiguration
+    PIXBeginCapture                 = TDVR_PIXBeginCapture
+    PIXEndCapture                   = TDVR_PIXEndCapture
+    PIXGetCaptureState              = TDVR_PIXGetCaptureState
+    SetAppCompatStringPointer       = TDVR_SetAppCompatStringPointer
+    UpdateHMDEmulationStatus        = TDVR_UpdateHMDEmulationStatus
